@@ -1,0 +1,67 @@
+# Logging toggles
+use_tensorboard: true
+use_wandb: true
+
+# W&B setup
+wandb_project: "NSPG"
+wandb_entity: "mselim"                                  # optional
+wandb_mode: "online"                                    # "online" | "offline" | "disabled"
+#wandb_group: ""                                        # optional; defaults to save_dir basename if empty. Added in python 
+#wandb_tags: ["nspg", "halfcheetah-medium-v2"]          # optional; Added in python.
+
+# Optional: histogram logging behavior
+wandb_log_histograms: true
+wandb_max_hist_elems: 20000
+
+# Runtime
+gpu: "0,1,2,3"
+env: "pen-cloned-v1"
+reward_tune: "iql_locomotion"
+dataset_name: "d4rl"
+agent: "nspg"
+seed: 0
+num_seeds: 4
+test: false
+tag: ""
+
+# Eval / logging
+n_eval_episodes: 20
+log_interval: 5000
+eval_interval: 10000
+save_video: false
+save_ckpt: false
+no_tqdm: true
+
+# Training
+batch_size: 256
+max_steps: 2000000
+finetune_step: 2000000
+buffer_size: 1000000
+discount: 0.99
+percentile: 100.0
+percentage: 100.0
+rand_batch: false
+temperature: 0
+
+# Model / algorithm knobs
+T: 10
+eta: 10
+eta_min: 0.001
+eta_max: 100.0
+eta_lr: 0
+rho: 0
+bc_threshold: 1
+actor_lr: 0.0001
+critic_lr: 0.0001
+ema_tau: 0.005
+q_tar: "lcb"
+Q_guidance: "soft"
+maxQ: false
+resnet: false
+num_qs: 10
+num_q_samples: 10
+num_action_samples: 10
+num_nspg_samples: 1
+hidden_dims: [512, 512, 512, 512]
+guidance_strength: 1
+lr_decay_steps: 0
