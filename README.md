@@ -9,9 +9,6 @@ policy-gradient updates taken directly in the diffusion noise space, guided by a
 It supports both standard offline D4RL locomotion/AntMaze tasks and visual OGBench manipulation tasks,
 with optional offline-to-online fine-tuning.
 
-> This codebase builds on top of **[DAC (Diffusion Actor-Critic)](https://github.com/Fang-Lin93/DAC)**
-> — see [Acknowledgments](#acknowledgments) below.
-
 ---
 
 ## Table of contents
